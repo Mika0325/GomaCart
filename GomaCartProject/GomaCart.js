@@ -579,6 +579,13 @@ function renderStoreList() {
             ${item.memo
             ? ' - ' + escapeHTML(item.memo)
             : ''}
+
+            <div class="registered-date">
+                登録日：
+                ${item.registeredAt
+            ? new Date(item.registeredAt).toLocaleDateString('ja-JP')
+            : '未登録'}
+            </div>
         </div>
 
         <div class="item-actions">
@@ -678,6 +685,9 @@ function renderStoreSearchDetail(value) {
                 <strong>${escapeHTML(item.itemName)}</strong>
                 ${item.price ? `<p>価格：${escapeHTML(item.price)}円</p>` : ''}
                 ${item.memo ? `<p>メモ：${escapeHTML(item.memo)}</p>` : ''}
+                <p>登録日：${item.registeredAt
+                ? new Date(item.registeredAt).toLocaleDateString('ja-JP')
+                : '未登録'}</p>
             </div>
         `);
 
@@ -724,6 +734,9 @@ function renderStoreSearchDetail(value) {
                     ${item.price ? `<p>価格：${escapeHTML(item.price)}円</p>` : ''}
                     ${isCheapest ? '<span class="cheapest-label">最安値</span>' : ''}
                     ${item.memo ? `<p>メモ：${escapeHTML(item.memo)}</p>` : ''}
+                    <p>登録日：${item.registeredAt
+                    ? new Date(item.registeredAt).toLocaleDateString('ja-JP')
+                    : '未登録'}</p>
                 </div>
             `;
         });
@@ -795,7 +808,8 @@ addStoreBtn.addEventListener('click', async () => {
         storeName: storeName.value.trim(),
         itemName: storeItem.value.trim(),
         price: storePrice.value.trim(),
-        memo: storeMemo.value.trim()
+        memo: storeMemo.value.trim(),
+        registeredAt: new Date().toISOString()
     });
 
     storeName.value = '';
