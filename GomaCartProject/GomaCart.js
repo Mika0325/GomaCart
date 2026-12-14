@@ -492,7 +492,7 @@ function renderShoppingList() {
             <div class="submenu" hidden>
                 <button class="move-btn"
                         data-index="${index}">
-                        在庫へ
+                        ストックへ
                     </button>
 
                     <button class="edit-btn"
@@ -513,7 +513,7 @@ function renderShoppingList() {
 }
 
 /* =============================
-   在庫リスト描画
+   ストックリスト描画
 ============================= */
 function renderStockList() {
     renderList(stockList, stockItems, (item, index) => `
@@ -762,7 +762,7 @@ addItemBtn.addEventListener('click', async () => {
 });
 
 /* =============================
-   在庫追加
+   ストック追加
 ============================= */
 addStockBtn.addEventListener('click', async () => {
     if (!validateInput(stockName.value)) return;
@@ -818,7 +818,7 @@ document.addEventListener('click', async e => {
 
     const index = Number(target.dataset.index);
 
-    // 在庫数量を増やす・減らす
+    // ストック数量を増やす・減らす
     const plusBtn = e.target.closest('.plus-btn');
     const minusBtn = e.target.closest('.minus-btn');
 
@@ -859,7 +859,7 @@ document.addEventListener('click', async e => {
                 });
             }
 
-            // 在庫リストから削除
+            // ストックリストから削除
             stockItems.splice(index, 1);
         } else {
             item.qty = String(quantity);
@@ -934,7 +934,7 @@ document.addEventListener('click', async e => {
         return;
     }
 
-    // 買い物リストから在庫へ移動
+    // 買い物リストからストックへ移動
     if (target.classList.contains('move-btn')) {
         if (!Number.isInteger(index) || index < 0) return;
 
@@ -985,7 +985,7 @@ document.addEventListener('click', async e => {
             };
         }
 
-        // 在庫編集
+        // ストック編集
         else if (type === 'stock') {
             const item = stockItems[index];
 

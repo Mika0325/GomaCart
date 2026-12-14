@@ -71,7 +71,7 @@ async function waitForServer() {
 
     const after = await fetch(`${serverUrl}/api/data`).then(res => res.json());
     assert.deepStrictEqual(after.shoppingItems, payload.shoppingItems, '買い物データが一致するべき');
-    assert.deepStrictEqual(after.stockItems, payload.stockItems, '在庫データが一致するべき');
+    assert.deepStrictEqual(after.stockItems, payload.stockItems, 'ストックデータが一致するべき');
     assert.deepStrictEqual(after.storeItems, payload.storeItems, '店舗データが一致するべき');
 
     console.log('Persistence smoke test passed');

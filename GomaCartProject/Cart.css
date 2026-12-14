@@ -179,7 +179,7 @@ button.add-btn {
     transition: background-color 0.2s;
 }
 
-/* 在庫へ */
+/* ストックへ */
 .submenu .move-btn {
     background-color: #fff0f0;
     color: #333333;
